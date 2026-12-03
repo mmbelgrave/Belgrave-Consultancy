@@ -30,7 +30,7 @@ Keep a dated copy of every published version of the terms and the privacy notice
 
 - Vercel project `belgrave-consultancy`, team "Belgrave Management", connected to this repository (branch `main`).
 - `vercel.json` sets trailing slashes, security headers and cache lifetimes. `.vercelignore` keeps `CNAME`, `.nojekyll`, `README.md`, `build.mjs`, `src` and `tools` out of the deployment.
-- DNS is at Hostnet: apex `A 216.150.1.1`, `www CNAME 838f34f0b9a8d1b5.vercel-dns-016.com`, TTL 600. Email (MX, SPF, DKIM, DMARC) and `store.belgraveconsultancy.com` (Lemon Squeezy) are separate records and stay as they are.
+- DNS is at Hostnet: apex `A 216.150.1.1`, `www CNAME 838f34f0b9a8d1b5.vercel-dns-016.com`, TTL 600. Email (MX, SPF, DKIM, DMARC) and `store.belgraveconsultancy.com` (old Lemon Squeezy store, no longer linked) are separate records and stay as they are.
 - Rollback while the GitHub Pages fallback still exists: apex `A` 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, the matching AAAA records, and `www CNAME mmbelgrave.github.io`.
 - The GitHub Pages deployment and the `CNAME` file are to be retired about a week after the move (29 October 2026).
 
@@ -38,11 +38,11 @@ Keep a dated copy of every published version of the terms and the privacy notice
 
 - Bid Advisor and the withdrawal form: Formspree (one endpoint in `site.config.js`). The contact page has no form: email and WhatsApp buttons.
 - Free ERP resources: MailerLite (plain and follow-up forms). The Bid Advisor follow-up list is optional and unticked.
-- Checkout: Lemon Squeezy, at store.belgraveconsultancy.com. It is the seller of record.
+- Checkout: Stripe payment link (Managed Payments, Stripe is seller of record). After payment `/thanks/` and the functions in `api/` deliver the PDF from a private Vercel Blob store; `api/stripe-webhook/` emails the link. Env vars are in Vercel (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SMTP_*, MAIL_FROM).
 - Statistics: GoatCounter. Events are in `assets/js/site.js` (`cta-consultancy-click`, `guide-checkout-click`, `whatsapp-click`, `email-click`, form start and sent events).
 - Search: sitemap submitted in Google Search Console and Bing Webmaster Tools.
 
 ## Notes
 
 - `/withdraw/` is deliberately `noindex` and not in the sitemap. Each withdrawal needs a manual acknowledgement email with the date and time.
-- Keep the privacy notice and the Lemon Squeezy product text in step with these services.
+- Keep the privacy notice and the Stripe product text in step with these services.
