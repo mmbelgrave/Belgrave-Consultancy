@@ -54,7 +54,7 @@ function emailParts(sessionId, name) {
 <h1 style="margin:0 0 16px;font-size:26px;line-height:1.25;font-weight:600;">Your guide is ready</h1>
 <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1A2940;">${hello}</p>
 <p style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1A2940;">Thank you for buying <em>The Software Is Not the Problem</em> (Edition 2). Your PDF is one click away.</p>
-<table role="presentation" cellspacing="0" cellpadding="0"><tr><td style="background:#7A2E2E;border-radius:3px;"><a href="${link}" style="display:inline-block;padding:14px 26px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#FAF7F2;text-decoration:none;">Download the guide</a></td></tr></table>
+<table role="presentation" cellspacing="0" cellpadding="0" align="center" style="margin:0 auto;"><tr><td style="background:#7A2E2E;border-radius:3px;"><a href="${link}" style="display:inline-block;padding:14px 26px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#FAF7F2;text-decoration:none;">Download the guide</a></td></tr></table>
 <p style="margin:14px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#5a6577;">PDF, about 95 pages. The link works for one download, within ${LINK_DAYS} days. If it has expired or was already used, reply to this email and I will send you a new one.</p>
 <p style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1A2940;">A good place to start is the <strong>Implementation Readiness Scorecard</strong> in Appendix A. It takes about fifteen minutes.</p>
 </td></tr>
@@ -65,7 +65,7 @@ function emailParts(sessionId, name) {
 Stripe processes the payment as seller of record and sends your receipt separately. If you have questions about the guide, reply to this email.<br><br>
 <span style="color:#1A2940;">Mwata Belgrave<br>Belgrave Consultancy<br><a href="${SITE}/" style="color:#7A2E2E;">belgraveconsultancy.com</a></span>
 </td></tr>
-<tr><td style="background:#1A2940;padding:16px 32px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#9aa6b8;">Belgrave Management, Unipessoal Lda &middot; Gouveia, Portugal &middot; NIPC 518428338</td></tr>
+<tr><td style="background:#1A2940;padding:16px 32px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#9aa6b8;">Belgrave Management, Unipessoal Lda<br>NIPC 518428338 &middot; Gouveia, Portugal</td></tr>
 </table></td></tr></table></body></html>`;
   return { subject, text, html, link };
 }
