@@ -1,0 +1,25 @@
+<!--{"title":"Your guide | Belgrave Consultancy","description":"Download The Software Is Not the Problem.","nav":"","noindex":true}-->
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">The ERP guide</p>
+    <h1>Thank you. Your guide is ready.</h1>
+    <p class="lede">Your payment went through. Download <em>The Software Is Not the Problem</em> (Edition 2, PDF) below. I have also emailed you the same link, so you can come back to it.</p>
+  </div>
+</section>
+<section class="section" id="download">
+  <div class="wrap" style="max-width:720px">
+    <p id="dl-box"><a class="btn btn--primary" id="dl-btn" href="#download">Download the guide (PDF)</a></p>
+    <p class="muted">The link works for 7 days. If it has expired, or the email has not arrived within a few minutes (check your spam folder), email <a href="mailto:info@belgraveconsultancy.com?subject=Download%20link">info@belgraveconsultancy.com</a> and I will send you a new one.</p>
+    <h2>30-day full refund</h2>
+    <p>If the guide is not useful to you, you can cancel within 30 days of buying and get the full price back. You do not need to give a reason. Email <a href="mailto:info@belgraveconsultancy.com?subject=Withdrawal%20from%20contract">info@belgraveconsultancy.com</a> or use the <a href="../withdraw/">withdrawal form</a>.</p>
+    <p class="muted">Stripe processes the payment as seller of record and sends your receipt separately.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get("session_id");
+  var btn = document.getElementById("dl-btn");
+  if (id) { btn.href = "/api/download/?session_id=" + encodeURIComponent(id); }
+  else { document.getElementById("dl-box").innerHTML = "<p>Please use the link in your confirmation email to download the guide.</p>"; }
+})();
+</script>
