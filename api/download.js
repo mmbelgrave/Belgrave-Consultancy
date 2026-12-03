@@ -2,6 +2,7 @@
 // Streams the guide PDF from the private Blob store, but only for a paid Stripe Checkout session
 // of the guide payment link that is not older than LINK_DAYS.
 const { stripe, checkSession, PDF_PATH, SITE, LINK_DAYS } = require("./_lib");
+const RETRY_MINUTES = 10;
 
 const page = (res, code, title, body) => {
   res.statusCode = code;
@@ -25,7 +26,22 @@ module.exports = async (req, res) => {
       return page(res, check.code, "This link is not valid", "<p>Please use the link from your confirmation email, or email <a href=\"mailto:info@belgraveconsultancy.com\" style=\"color:#7A2E2E\">info@belgraveconsultancy.com</a>.</p>");
     }
 
-    const { get } = await import("@vercel/blob");
+    const { get, put } = await import("@vercel/blob");
+
+    // One download per order. The first request claims "used/<session>.json" (put fails if it exists).
+    // A repeat within RETRY_MINUTES of the first is still served, so a dropped connection can be retried.
+    const marker = `used/${id}.json`;
+    try {
+      await put(marker, JSON.stringify({ at: Date.now() }), { access: "private", contentType: "application/json", addRandomSuffix: false });
+    } catch (e) {
+      const prev = await get(marker, { access: "private" }).catch(() => null);
+      let at = 0;
+      if (prev && prev.stream) { try { at = JSON.parse(await new Response(prev.stream).text()).at || 0; } catch (_) {} }
+      if (prev && (!at || Date.now() - at > RETRY_MINUTES * 60000)) {
+        return page(res, 410, "This link has already been used", `<p>Each download link works once. Email <a href="mailto:info@belgraveconsultancy.com?subject=New%20download%20link" style="color:#7A2E2E">info@belgraveconsultancy.com</a> and I will send you a new one.</p>`);
+      }
+    }
+
     const file = await get(PDF_PATH, { access: "private" });
     if (!file || file.statusCode !== 200 || !file.stream) return page(res, 500, "The file is not available right now", "<p>Please email <a href=\"mailto:info@belgraveconsultancy.com\" style=\"color:#7A2E2E\">info@belgraveconsultancy.com</a> and I will send it to you directly.</p>");
 
