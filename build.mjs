@@ -24,7 +24,9 @@ for (const file of pages) {
   const vars = {
     root, home, canonical,
     title: meta.title, description: meta.description,
-    ogimage: SITE + "/assets/img/og-image-2.jpg",
+    ogimage: SITE + (meta.ogimage || "/assets/img/og-image-2.jpg"),
+    ogimageh: meta.ogimage ? "627" : "630",
+    ogalt: meta.ogalt || "Belgrave Consultancy. Your business has changed. The way it runs needs to keep up. Independent consultancy for energy, engineering and project-based businesses.",
     robots: meta.noindex ? '<meta name="robots" content="noindex">' : "",
     canonicalTag: canonical ? `<link rel="canonical" href="${canonical}">` : "",
     year: String(new Date().getFullYear()),
